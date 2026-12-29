@@ -51,9 +51,7 @@ In the cloned directory on the VM, generate the secrets **once**, before the fir
 
 ```bash
 umask 077
-if [ -e .env ]; then
-  echo ".env already exists; preserve it and do not overwrite it."
-else
+
   {
     printf 'DB_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 32)"
     printf 'DB_PASSWORD=%s\n' "$(openssl rand -hex 32)"
@@ -62,7 +60,7 @@ else
     printf 'EJBCA_CLI_DEFAULTPASSWORD=%s\n' "$(openssl rand -hex 32)"
   } > .env
   chmod 600 .env
-fi
+
 ```
 
 Keep `.env` private and back it up securely. In particular, do not change or lose `PASSWORD_ENCRYPTION_KEY` after initialization: it protects EJBCA's stored passwords. The file is Git-ignored, but Git ignores are not a substitute for checking what you commit. Docker administrators can inspect container environment variables.
@@ -89,7 +87,7 @@ ssh -L 8443:127.0.0.1:8443 VM_USER@VM_IP
 
 Keep this SSH session open. The left-hand port is on your browser computer; the right-hand address and port refer to the VM. If local port 8443 is in use, use another local port such as `-L 9443:127.0.0.1:8443` and use `9443` in the URLs below.
 
-Visit:
+Visit: (Replace "ca.testnet.equip" with "127.0.0.1" in the URLs below, if you have not resolved the DNS)
 
 - RA Web: `https://ca.testnet.equip:8443/ejbca/ra/`
 - Admin Web: `https://ca.testnet.equip:8443/ejbca/adminweb/`
